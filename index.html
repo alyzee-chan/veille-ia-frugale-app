@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veille IA frugale</title>
+<meta name="description" content="Alertes urgentes et briefs validés de la veille IA frugale.">
+<meta name="theme-color" content="#12261E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Veille IA">
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<style>
+  :root { --sombre:#12261E; --clair:#F6F5EF; --vert:#1F7A52; --menthe:#8FD9B0; --ambre:#E8A33D; --texte:#1B2B24; --doux:#4A5A52; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--clair); color:var(--texte); }
+  header { background:var(--sombre); color:var(--clair); padding:calc(20px + env(safe-area-inset-top)) 20px 20px; }
+  header h1 { margin:0; font-size:24px; }
+  header p { margin:6px 0 0; color:#C3D6CB; font-size:14px; }
+  main { padding:16px 16px 40px; max-width:720px; margin:0 auto; }
+  h2 { font-size:18px; margin:24px 0 10px; color:var(--sombre); }
+  .carte { background:#FBFBF8; border-radius:14px; padding:14px 16px; margin-bottom:10px; border-left:6px solid var(--vert); box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .carte.urgent { border-left-color:var(--ambre); }
+  .carte h3 { margin:0 0 6px; font-size:16px; line-height:1.3; }
+  .carte p { margin:4px 0; font-size:14px; color:var(--doux); line-height:1.4; }
+  .carte a { color:var(--vert); font-weight:600; word-break:break-word; }
+  .meta { font-size:12px; color:var(--doux); }
+  .vide { color:var(--doux); font-size:14px; }
+  button { font:inherit; border:0; border-radius:999px; padding:12px 18px; background:var(--menthe); color:var(--sombre); font-weight:700; cursor:pointer; }
+  .barre { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  #etat { font-size:13px; color:#C3D6CB; margin-top:10px; }
+  details { margin-top:8px; }
+  details pre { white-space:pre-wrap; font-family:inherit; font-size:14px; color:var(--texte); margin:8px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Veille IA frugale</h1>
+  <p>Modèles et outils d’IA pour un PC modeste, sans carte graphique.</p>
+  <div class="barre">
+    <button id="btn-notif" type="button">Activer les notifications</button>
+    <button id="btn-maj" type="button">Actualiser</button>
+  </div>
+  <div id="etat"></div>
+</header>
+<main>
+  <h2>Alertes urgentes</h2>
+  <div id="alertes"><p class="vide">Chargement…</p></div>
+  <h2>Briefs publiés</h2>
+  <div id="briefs"><p class="vide">Chargement…</p></div>
+  <p class="meta" id="maj"></p>
+</main>
+<script>
+  // Identifiant de l'appli OneSignal (pas un secret : il est fait pour être dans la page).
+  const ONESIGNAL_APP_ID = "REMPLACER_PAR_APP_ID_ONESIGNAL";
+
+  const echapper = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  const lienSur = (u) => /^https?:\/\//i.test(u || "") ? u : "#";
+  const dateFr = (d) => { if (!d) return ""; const x = new Date(d); return isNaN(x) ? d : x.toLocaleString("fr-FR", { dateStyle:"medium", timeStyle: d.length > 10 ? "short" : undefined }); };
+
+  async function charger() {
+    try {
+      const r = await fetch("data.json?t=" + Date.now(), { cache:"no-store" });
+      const d = await r.json();
+      const alertes = (d.alertes || []).slice().reverse();
+      const briefs = (d.briefs || []).slice().reverse();
+      document.getElementById("alertes").innerHTML = alertes.length ? alertes.map((a) => `
+        <div class="carte urgent">
+          <h3>🚨 ${echapper(a.titre)}</h3>
+          <p>${echapper(a.raison)}</p>
+          <p><a href="${echapper(lienSur(a.lien))}" target="_blank" rel="noopener">Ouvrir la source</a></p>
+          <p class="meta">${echapper(dateFr(a.date))}</p>
+        </div>`).join("") : `<p class="vide">Aucune alerte urgente pour l’instant.</p>`;
+      document.getElementById("briefs").innerHTML = briefs.length ? briefs.map((b) => `
+        <div class="carte">
+          <h3>📰 ${echapper(b.titre)}</h3>
+          <p class="meta">Semaine du ${echapper(dateFr(b.semaine))} · ${echapper(b.nb_urgents ?? 0)} urgent(s)</p>
+          <p><a href="${echapper(lienSur(b.lien_notion))}" target="_blank" rel="noopener">Lire dans Notion</a></p>
+          ${b.contenu ? `<details><summary>Aperçu</summary><pre>${echapper(b.contenu)}</pre></details>` : ""}
+        </div>`).join("") : `<p class="vide">Aucun brief publié pour l’instant.</p>`;
+      document.getElementById("maj").textContent = d.mis_a_jour ? "Dernière mise à jour : " + dateFr(d.mis_a_jour) : "";
+    } catch (e) {
+      document.getElementById("etat").textContent = "Hors ligne : affichage des dernières données connues.";
+    }
+  }
+
+  document.getElementById("btn-maj").addEventListener("click", charger);
+  charger();
+
+  // Notifications push par OneSignal
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function (OneSignal) {
+    await OneSignal.init({
+      appId: ONESIGNAL_APP_ID,
+      serviceWorkerPath: "OneSignalSDKWorker.js",
+      serviceWorkerParam: { scope: "./" },
+    });
+    const etat = document.getElementById("etat");
+    const majEtat = () => {
+      etat.textContent = OneSignal.Notifications.permission ? "Notifications activées sur cet appareil." : "Notifications désactivées.";
+    };
+    majEtat();
+    OneSignal.Notifications.addEventListener("permissionChange", majEtat);
+    document.getElementById("btn-notif").addEventListener("click", async () => {
+      await OneSignal.Notifications.requestPermission();
+      majEtat();
+    });
+  });
+</script>
+</body>
+</html>

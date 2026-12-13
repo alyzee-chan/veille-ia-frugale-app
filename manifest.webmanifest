@@ -1,0 +1,15 @@
+{
+  "name": "Veille IA frugale",
+  "short_name": "Veille IA",
+  "description": "Alertes urgentes et briefs validés de la veille IA frugale.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12261E",
+  "theme_color": "#12261E",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,7 +1,7 @@
 // Service worker unique de l'appli : notifications OneSignal + fonctionnement hors ligne.
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 
-const CACHE = "veille-ia-v2";
+const CACHE = "veille-ia-v3";
 const COQUILLE = ["./", "./index.html", "./style.css", "./app.js", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -29,5 +29,5 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   // Le reste de l'appli : le cache d'abord, pour qu'elle s'ouvre même hors ligne.
-  e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request)));
+  e.respondWith(fetch(e.request).then((r) => { const copie = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copie)); return r; }).catch(() => caches.match(e.request)));
 });

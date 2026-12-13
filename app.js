@@ -127,11 +127,28 @@ function afficher(d) {
   $("#maj-court").textContent = d.mis_a_jour ? "Mis à jour " + dateFr(d.mis_a_jour) : "Keyce · B3";
 }
 
+// Lit data.json directement sur GitHub (à jour en quelques secondes),
+// sinon la copie brute, sinon celle du site (qui peut avoir quelques minutes de retard).
+const DEPOT = "alyzee-chan/veille-ia-frugale-app";
+async function lireDonnees() {
+  const sources = [
+    ["https://api.github.com/repos/" + DEPOT + "/contents/data.json?ref=main", { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" }],
+    ["https://raw.githubusercontent.com/" + DEPOT + "/main/data.json?t=" + Date.now(), { cache: "no-store" }],
+    ["data.json?t=" + Date.now(), { cache: "no-store" }],
+  ];
+  for (const [url, opts] of sources) {
+    try {
+      const r = await fetch(url, opts);
+      if (r.ok) return await r.json();
+    } catch (e) { /* on essaie la source suivante */ }
+  }
+  throw new Error("aucune source disponible");
+}
+
 async function charger(manuel) {
   if (manuel) { const b = $("#btn-maj"); b.classList.remove("tourne"); void b.offsetWidth; b.classList.add("tourne"); }
   try {
-    const r = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
-    afficher(await r.json());
+    afficher(await lireDonnees());
     if (manuel) toast("Données à jour ✓");
   } catch (e) {
     toast("Hors ligne : dernières données connues.");
@@ -175,7 +192,7 @@ ouvrir(location.hash.slice(1) || "accueil", true);
 $("#recherche").addEventListener("input", afficherBriefs);
 $("#btn-maj").addEventListener("click", () => charger(true));
 charger();
-setInterval(() => { if (document.visibilityState === "visible") charger(); }, 60000);
+setInterval(() => { if (document.visibilityState === "visible") charger(); }, 120000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") charger(); });
 
 // ---------- installation de l'appli ----------

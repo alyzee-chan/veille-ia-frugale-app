@@ -1,5 +1,13 @@
 {
-  "mis_a_jour": "",
+  "mis_a_jour": "2026-12-13T19:00:14.674Z",
   "alertes": [],
-  "briefs": []
+  "briefs": [
+    {
+      "titre": "Brief TEST appli",
+      "semaine": "2026-12-07",
+      "nb_urgents": 1,
+      "lien_notion": "https://app.notion.com/p/Brief-TEST-appli-43500e6477fc815d83a3e4421fb8ec65",
+      "contenu": "▶ Urgent\n- Test de notification de l'appli\n\n▶ À lire\n- Ligne de test\n\nrelu par : Alyzée\r\n"
+    }
+  ]
 }

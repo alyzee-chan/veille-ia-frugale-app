@@ -1,7 +1,7 @@
 // ===== Veille IA frugale — logique de l'appli =====
 
 // Identifiant de l'appli OneSignal (pas un secret : il est fait pour être dans la page).
-const ONESIGNAL_APP_ID = "REMPLACER_PAR_APP_ID_ONESIGNAL";
+const ONESIGNAL_APP_ID = "25a62ee9-3999-4bbb-96e1-62eaefe5c108";
 const ONESIGNAL_PRET = !ONESIGNAL_APP_ID.startsWith("REMPLACER");
 
 const SOURCES = ["arXiv", "Blog Hugging Face", "HF Daily Papers", "Modèles GGUF (HF Hub)", "Versions des outils (Ollama…)"];

@@ -1,20 +1,15 @@
 {
-  "mis_a_jour": "2026-12-13T22:57:14.783Z",
-  "alertes": [
-    {
-      "titre": "[DÉMO] llama.cpp : nouveau format de quantification 3 bits pour CPU",
-      "raison": "Exemple de démonstration : une nouveauté qui réduit la mémoire nécessaire sur un PC sans carte graphique.",
-      "lien": "https://github.com/ggml-org/llama.cpp/releases",
-      "date": "2026-12-13T22:21:28.108Z"
-    }
-  ],
-  "briefs": [
-    {
-      "titre": "Brief de veille IA frugale, semaine du 13 décembre 2026",
-      "semaine": "2026-12-13",
-      "nb_urgents": 0,
-      "lien_notion": "https://app.notion.com/p/Brief-de-veille-IA-frugale-semaine-du-13-d-cembre-2026-43500e6477fc8187870ee32d933b9dc7",
-      "contenu": "▶ À lire\n- Petits modèles de langage en 24 h : retour d'expérience sur ce qu'on peut construire avec de petits modèles ; le matériel est puissant, mais les modèles sont transposables à un PC modeste. https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx\n\n▶ Signaux faibles\n- 2026-12-10 : llama.cpp prend désormais en charge le modèle Spark2.5 (b13178) ; taille et mémoire nécessaire à vérifier. Source : GitHub Releases llama.cpp. https://github.com/ggml-org/llama.cpp/releases/tag/b13178 (à vérifier)\n- 2026-12-08 : Ollama v0.40.22-rc1 corrige son API compatible OpenAI, qui perdait le texte de la réponse lors des appels d'outils ; à confirmer dans la version finale. Source : GitHub Releases Ollama. https://github.com/ollama/ollama/releases/tag/v0.40.22-rc1 (à vérifier)\n\nBrief généré automatiquement par Hermes, relu par : Alyzée\n"
-    }
-  ]
+    "mis_a_jour":  "2026-12-13T22:57:14.783Z",
+    "alertes":  [
+
+                ],
+    "briefs":  [
+                   {
+                       "titre":  "Brief de veille IA frugale, semaine du 13 décembre 2026",
+                       "semaine":  "2026-12-13",
+                       "nb_urgents":  0,
+                       "lien_notion":  "https://app.notion.com/p/Brief-de-veille-IA-frugale-semaine-du-13-d-cembre-2026-43500e6477fc8187870ee32d933b9dc7",
+                       "contenu":  "▶ À lire\n- Petits modèles de langage en 24 h : retour d\u0027expérience sur ce qu\u0027on peut construire avec de petits modèles ; le matériel est puissant, mais les modèles sont transposables à un PC modeste. https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx\n\n▶ Signaux faibles\n- 2026-12-10 : llama.cpp prend désormais en charge le modèle Spark2.5 (b13178) ; taille et mémoire nécessaire à vérifier. Source : GitHub Releases llama.cpp. https://github.com/ggml-org/llama.cpp/releases/tag/b13178 (à vérifier)\n- 2026-12-08 : Ollama v0.40.22-rc1 corrige son API compatible OpenAI, qui perdait le texte de la réponse lors des appels d\u0027outils ; à confirmer dans la version finale. Source : GitHub Releases Ollama. https://github.com/ollama/ollama/releases/tag/v0.40.22-rc1 (à vérifier)\n\nBrief généré automatiquement par Hermes, relu par : Alyzée\n"
+                   }
+               ]
 }
